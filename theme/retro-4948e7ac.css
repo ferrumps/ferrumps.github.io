@@ -1,0 +1,274 @@
+/*
+ * mumps.eu's look, a prototype (BACKLOG.md issue 222): a terminal of M's era over mdBook's own layout, by CSS alone.
+ * mdBook's "coal" scheme is the amber terminal, its "light" one paper; its others are hidden. Fonts: those on the
+ * reader's machine for the prototype (the site bundles its own).
+ */
+
+:root {
+    --mono-font: "IBM Plex Mono", "JetBrains Mono", "DejaVu Sans Mono", "Liberation Mono", monospace;
+    --code-font-size: 0.95em;
+    --content-max-width: 78ch;
+    --sidebar-target-width: 30ch;
+    --menu-bar-height: 44px;
+}
+
+/* ---------- the terminal: amber on near black ---------- */
+
+.coal {
+    --bg: #0c0a06;
+    --fg: #ffb000;
+
+    --sidebar-bg: #0c0a06;
+    --sidebar-fg: #c98a00;
+    --sidebar-non-existant: #6b4a00;
+    --sidebar-active: #ffd27a;
+    --sidebar-spacer: #3a2a00;
+    --sidebar-header-border-color: #6b4a00;
+
+    --scrollbar: #6b4a00;
+    --icons: #c98a00;
+    --icons-hover: #ffd27a;
+
+    --links: #ffd27a;
+    --inline-code-color: #ffd27a;
+
+    --theme-popup-bg: #0c0a06;
+    --theme-popup-border: #c98a00;
+    --theme-hover: #2a1f00;
+
+    --quote-bg: #140f05;
+    --quote-border: #c98a00;
+    --warning-border: #ff6b3d;
+
+    --table-border-color: #6b4a00;
+    --table-header-bg: #2a1f00;
+    --table-alternate-bg: #120d04;
+
+    --searchbar-border-color: #c98a00;
+    --searchbar-bg: #0c0a06;
+    --searchbar-fg: #ffb000;
+    --searchbar-shadow-color: transparent;
+    --searchresults-header-fg: #c98a00;
+    --searchresults-border-color: #6b4a00;
+    --searchresults-li-bg: #140f05;
+    --search-mark-bg: #6b4a00;
+
+    --footnote-highlight: #6b4a00;
+    --overlay-bg: rgba(12, 10, 6, 0.6);
+
+    --code-bg: #140f05;
+    --rule: #6b4a00;
+    --heading: #ffd27a;
+    --dim: #a87400;
+}
+
+/* ---------- paper: a printout, black on cream ---------- */
+
+.light {
+    --bg: #f6f1e3;
+    --fg: #1d1a14;
+
+    --sidebar-bg: #ece4cf;
+    --sidebar-fg: #3d362a;
+    --sidebar-non-existant: #9a907c;
+    --sidebar-active: #7a3e00;
+    --sidebar-spacer: #cfc4a8;
+    --sidebar-header-border-color: #cfc4a8;
+
+    --links: #7a3e00;
+    --inline-code-color: #7a3e00;
+
+    --quote-bg: #ece4cf;
+    --quote-border: #7a3e00;
+
+    --table-border-color: #9a907c;
+    --table-header-bg: #e2d8bd;
+    --table-alternate-bg: #efe8d6;
+
+    --code-bg: #ece4cf;
+    --rule: #9a907c;
+    --heading: #1d1a14;
+    --dim: #6b6252;
+}
+
+/* the schemes this site hasn't: hidden from the menu (their names stay mdBook's: Coal, Light) */
+#mdbook-theme-rust,
+#mdbook-theme-navy,
+#mdbook-theme-ayu {
+    display: none;
+}
+
+/* ---------- type: one monospace face, square everything ---------- */
+
+html,
+body,
+.sidebar,
+.menu-title,
+input,
+button {
+    font-family: var(--mono-font);
+}
+
+html {
+    font-size: 15px;
+}
+
+body {
+    line-height: 1.55;
+    letter-spacing: 0.01em;
+}
+
+.content main {
+    font-size: 1rem;
+}
+
+* {
+    border-radius: 0 !important;
+}
+
+.coal ::selection {
+    background: #ffb000;
+    color: #0c0a06;
+}
+
+/* headings in capitals, a terminal's rule under the first */
+.content h1,
+.content h2,
+.content h3 {
+    color: var(--heading);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+}
+
+.content h1 {
+    font-size: 1.35rem;
+    padding-bottom: 0.4em;
+    border-bottom: 1px dashed var(--rule);
+}
+
+.content h1::before {
+    content: "> ";
+    color: var(--dim);
+}
+
+.content h2 {
+    font-size: 1.1rem;
+}
+
+.content h2::before {
+    content: "== ";
+    color: var(--dim);
+}
+
+.content h3 {
+    font-size: 1rem;
+}
+
+/* links underlined, as on a page of 1995 */
+.content a:link,
+.content a:visited {
+    color: var(--links);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.content a:hover {
+    background: var(--links);
+    color: var(--bg);
+    text-decoration: none;
+}
+
+/* code: a box drawn with a rule */
+.content pre,
+.content pre > code,
+.content .hljs {
+    background: var(--code-bg) !important;
+}
+
+.content pre {
+    border: 1px solid var(--rule);
+    padding: 0.2em 0.4em;
+}
+
+.content :not(pre) > code {
+    background: transparent;
+    color: var(--inline-code-color);
+    padding: 0;
+}
+
+/* blockquotes as a terminal's note */
+.content blockquote {
+    border-block: none;
+    border-inline-start: 3px double var(--quote-border);
+    background: var(--quote-bg);
+}
+
+/* tables ruled */
+.content table {
+    border: 1px solid var(--table-border-color);
+}
+
+.content table thead th {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+/* the bar: the book's title as a terminal's prompt */
+.menu-title {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+}
+
+.menu-title::after {
+    content: "_";
+    animation: none;
+    color: var(--dim);
+}
+
+.menu-bar {
+    border-bottom: 1px solid var(--rule);
+}
+
+/* the sidebar: a menu of a terminal's application */
+.sidebar {
+    border-inline-end: 1px solid var(--rule);
+}
+
+.sidebar .chapter li a {
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.sidebar .chapter li a.active::before {
+    content: "▸ ";
+}
+
+/* code's colours in the terminal: amber shades, no rainbow */
+.coal .hljs { color: #ffb000; }
+.coal .hljs-comment,
+.coal .hljs-quote { color: #8a6400; font-style: italic; }
+.coal .hljs-keyword,
+.coal .hljs-selector-tag,
+.coal .hljs-built_in,
+.coal .hljs-name { color: #ffd27a; font-weight: 700; }
+.coal .hljs-string,
+.coal .hljs-attr,
+.coal .hljs-attribute { color: #ffc24d; }
+.coal .hljs-title { color: #fff0c2; }
+.coal .hljs-number,
+.coal .hljs-literal,
+.coal .hljs-variable,
+.coal .hljs-template-variable { color: #ff9a3d; }
+
+/* printed: paper, whatever the scheme */
+@media print {
+    html, body { background: #fff; color: #000; }
+    .content h1::before, .content h2::before { content: ""; }
+}
+
+/* no motion for those who ask for none (there is none, kept so) */
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+}
